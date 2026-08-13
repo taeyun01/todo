@@ -1,7 +1,7 @@
 "use client";
 
 import { Priority, Todo } from "@/lib/types";
-import { fd, PRIORITY_LABELS } from "@/lib/utils";
+import { formatDate, PRIORITY_LABELS } from "@/lib/utils";
 import Checkbox from "./Checkbox";
 
 interface Props {
@@ -36,8 +36,8 @@ export default function TodoItem({ todo, onToggle, onDelete }: Props) {
           </span>
         </div>
         <span className="text-xs text-gray-400">
-          {fd(todo.createdAt)}
-          {todo.dueDate && ` · 마감 ${fd(todo.dueDate)}`}
+          {formatDate(todo.createdAt)}
+          {todo.dueDate && ` · 마감 ${formatDate(todo.dueDate)}`}
         </span>
       </div>
       <button

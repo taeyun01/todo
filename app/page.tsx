@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Header from "@/components/Header";
+import TodoStats from "@/components/TodoStats";
 import TodoInput from "@/components/TodoInput";
 import FilterBar from "@/components/FilterBar";
 import SortBar from "@/components/SortBar";
@@ -46,7 +47,7 @@ export default function Home() {
       priority,
     };
     setTodos([newTodo, ...todos]);
-    console.log("할일 추가됨:", text);
+    // console.log("할일 추가됨:", text);
   };
 
   const toggleTodo = (id: string) => {
@@ -62,6 +63,7 @@ export default function Home() {
   return (
     <>
       <Header todos={todos} />
+      <TodoStats todos={todos} />
       <TodoInput onAdd={addTodo} />
       <FilterBar value={filter} onChange={setFilter} />
       <SortBar value={sort} onChange={setSort} />
