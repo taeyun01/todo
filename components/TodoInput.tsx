@@ -40,7 +40,9 @@ export default function TodoInput({ onAdd }: Props) {
             if (error) setError("");
           }}
           placeholder="할일을 입력하세요"
-          onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) handleAdd();
+          }}
         />
         <button
           onClick={handleAdd}
