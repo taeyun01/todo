@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Header from "@/components/Header";
 import TodoStats from "@/components/TodoStats";
 import TodoInput from "@/components/TodoInput";
@@ -11,10 +11,32 @@ import { mockTodos } from "@/lib/mock-data";
 import { Filter, Priority, SortOption, Todo } from "@/lib/types";
 import { sortByDueDate, sortByPriority } from "@/lib/utils";
 
+const STORAGE_KEY = "todos";
+
 export default function Home() {
   const [todos, setTodos] = useState<Todo[]>(mockTodos);
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<SortOption>("none");
+  const [hydrated, setHydrated] = useState(false);
+
+  useLayoutEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        // 마운트 시 localStorage에서 한 번만 동기화하므로 예외적으로 허용
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setTodos(JSON.parse(saved));
+      } catch {
+        // 저장된 값이 손상된 경우 mockTodos 유지
+      }
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  }, [todos, hydrated]);
 
   const filteredTodos = todos.filter((t) => {
     if (filter === "active") return !t.completed;
@@ -59,6 +81,8 @@ export default function Home() {
   const deleteTodo = (id: string) => {
     setTodos(todos.filter((t) => t.id !== id));
   };
+
+  if (!hydrated) return null;
 
   return (
     <>
